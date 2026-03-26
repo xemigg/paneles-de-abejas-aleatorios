@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>eoeo</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: saddlebrown;
+        }
+        canvas { display: block; }
+    </style>
+</head>
+<body>
+
+<script>
+    var contexto;
+    var anchoCanvas = window.innerWidth;
+    var altoCanvas = window.innerHeight;
+
+    function iniciar_canvas() {
+        var canvas = document.createElement("canvas");
+        document.body.appendChild(canvas);
+        canvas.width = anchoCanvas;
+        canvas.height = altoCanvas;
+        contexto = canvas.getContext("2d");
+    }
+
+
+    function pintar_hexagono(x, y, radio) {
+
+        var gradiente = contexto.createRadialGradient(x, y, radio * 0.1, x, y, radio)
+        gradiente.addColorStop(0, 'yellow');
+        gradiente.addColorStop(1, 'orange');
+        contexto.fillStyle = gradiente;
+
+        contexto.strokeStyle = ' '; // Color del borde
+        contexto.lineWidth = 5;          // Grosor del borde (puedes ajustarlo)
+        contexto.lineJoin = 'round';     // Bordes redondeados para que se vea mejor
+
+        contexto.beginPath();
+        // Rotamos el ángulo inicial Math.PI / 2 (90 grados) para que el hexágono
+        // descanse sobre una punta, lo que facilita el encaje de panal.
+        for (var i = 0; i < 6; i++) {
+            var angulo = (Math.PI / 3) * i + Math.PI / 2;
+            var px = x + radio * Math.cos(angulo);
+            var py = y + radio * Math.sin(angulo);
+
+            if (i === 0) {
+                contexto.moveTo(px, py);
+            } else {
+                contexto.lineTo(px, py);
+            }
+        }
+        contexto.closePath();
+
+        contexto.fill();
+        contexto.stroke();
+    }
+
+    function dibujar_panal_aleatorio() {
+        contexto.clearRect(0, 0, anchoCanvas, altoCanvas);
+
+    var cantidadGrupos = Math.floor(Math.random() * 7) + 5;
+        for (var g = 0; g < cantidadGrupos; g++) {
+
+    var radioHex = Math.random() * 20 + 20;
+    var celdas = Math.floor(Math.random() * 3) + 2;
+
+    var inicioX = Math.random() * (anchoCanvas - 200) + 50;
+    var inicioY = Math.random() * (altoCanvas - 200) + 50;
+
+    var distH = radioHex * Math.sqrt(3);
+        var distV = radioHex * 1.5;
+
+        // Dibujamos el pequeño bloque aleatorio
+        for (var fila = 0; fila < celdas; fila++) {
+            for (var col = 0; col < celdas; col++) {
+                var x = col * distH + inicioX;
+                var y = fila * distV + inicioY;
+
+                if (fila % 2 !== 0) x += distH / 2;
+
+                pintar_hexagono(x, y, radioHex);
+            }
+        }
+    }
+}
+
+
+iniciar_canvas();
+dibujar_panal_aleatorio();
+</script>
+
+</body>
+</html>
